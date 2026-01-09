@@ -1,0 +1,358 @@
+.playlistList {
+  display: flex;
+  flex-direction: column;
+}
+
+.playlistItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.playlistItem.selected {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.playlistItem:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.playlistImage {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.playlistImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playlistInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialogPaper {
+  background-color: #121212 !important;
+  color: white !important;
+  border-radius: 8px !important;
+  width: 380px !important;
+  max-width: 90vw !important;
+}
+
+.dialogTitle {
+  padding-bottom: 16px !important;
+  padding-top: 16px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(18, 18, 18, 0.7) !important;
+}
+
+.dialogTitleText {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.trackInfoContainer {
+  display: flex;
+  width: 100%;
+  align-items: center;
+}
+
+.trackImageWrapper {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.trackImageBox {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.trackImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trackImagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trackInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  margin-left: 16px;
+}
+
+.trackName {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.trackArtists {
+  color: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.dialogContent {
+  padding: 0 !important;
+  max-height: 50vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.dialogContent::-webkit-scrollbar {
+  display: none;
+}
+
+.dialogContent {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+}
+
+.emptyContainer {
+  padding: 32px;
+  text-align: center;
+}
+
+.emptyText {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.playlistName {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlistMeta {
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.radioButton {
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.2s ease;
+}
+
+.radioButton:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+.radioButton.checked {
+  color: #1ed760;
+}
+
+.radioButton.checked:hover {
+  background-color: rgba(30, 215, 96, 0.12) !important;
+}
+
+.footerContainer {
+  padding: 16px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(18, 18, 18, 0.7);
+}
+
+.cancelButton {
+  color: white !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+  margin-right: 16px !important;
+}
+
+.cancelButton:hover {
+  background-color: #434343 !important;
+}
+
+.doneButton {
+  background-color: white !important;
+  color: black !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+}
+
+.doneButton:hover {
+  background-color: #e0e0e0 !important;
+}
+
+.doneButton:disabled {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+  color: rgba(0, 0, 0, 0.5) !important;
+  cursor: not-allowed !important;
+}
+
+.snackbar {
+  position: fixed;
+  z-index: 1400;
+}
+
+.snackbarContent {
+  background-color: #121212;
+  color: white;
+  border-radius: 500px;
+  align-items: center;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  padding-left: 32px;
+  padding-right: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  width: fit-content !important;
+  max-width: none !important;
+  min-width: auto !important;
+}
+
+.snackbarAction {
+  padding: 0;
+  margin-left: 8px;
+  margin-right: 0;
+  flex: 0 0 auto !important;
+}
+
+.snackbarMessageContainer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+
+.snackbarImage {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.snackbarImagePlaceholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 300px) {
+
+  .snackbarImage,
+  .snackbarImagePlaceholder {
+    display: none !important;
+  }
+
+  .snackbarMessageContainer {
+    gap: 0;
+  }
+
+  .snackbarContent {
+    max-width: calc(100vw - 32px) !important;
+  }
+}
+
+.snackbarTextContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 1 auto !important;
+  min-width: 0;
+}
+
+.snackbarLabel {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.snackbarPlaylistName {
+  font-size: 16px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+.undoButton {
+  text-transform: none;
+  font-weight: 700 !important;
+  color: #1ed760 !important;
+  align-items: center;
+  align-self: center;
+}
+
+.undoButton:hover {
+  background-color: rgba(30, 215, 96, 0.1);
+}
+
+.intersectionObserver {
+  min-height: 1px;
+}
+
+:global(.MuiDialog-paper) {
+  background-color: #121212 !important;
+  color: white !important;
+  border-radius: 8px !important;
+  width: 380px !important;
+  max-width: 90vw !important;
+}
+
+:global(.MuiDialogTitle-root) {
+  padding-bottom: 16px !important;
+  padding-top: 16px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(18, 18, 18, 0.7) !important;
+}
